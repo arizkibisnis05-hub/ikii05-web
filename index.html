@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="TikTok, Instagram, Facebook, X, Threads, YouTube, Pinterest, Reddit, dan lainnya. Gratis &amp; tanpa tanda air.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download Video TikTok &amp; Medsos Lainnya">
+<meta property="og:description" content="TikTok, Instagram, Facebook, X, Threads, YouTube, Pinterest, Reddit, dan lainnya. Gratis &amp; tanpa tanda air.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ikii05_">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Download Video TikTok &amp; Medsos Lainnya</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  #dl-bar > div { transition: width .3s ease; }
+  #dl-bar.bar-indet > div { width: 40%; animation: indet 1.2s ease-in-out infinite; }
+  @keyframes indet { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+  @media (prefers-reduced-motion: reduce) { #dl-bar.bar-indet > div { animation: none; width: 100%; opacity: .5; } }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .btn { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn:disabled { cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  header { padding-top: env(safe-area-inset-top, 0px); }
+</style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#0f172a] to-[#0b3b3a] text-white">
+
+<noscript>
+  <p class="p-6 text-center text-sm text-white">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p>
+</noscript>
+
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></symbol>
+</svg>
+
+<div id="app" class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0f172a]">
+  <div class="flex w-full items-center justify-between gap-2 px-4 py-3">
+    <a href="#" class="flex items-center gap-2" aria-label="ikii05_ beranda">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500">
+        <svg class="h-5 w-5 text-[#0f172a]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+      </span>
+      <span class="text-xs font-semibold text-white">ikii05_</span>
+    </a>
+    <button id="install-btn" type="button" class="btn flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-[#0f172a] shadow hover:bg-emerald-400">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+      Instal aplikasi
+    </button>
+    <button id="menu-btn" type="button" class="btn flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel">
+      <svg class="h-6 w-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MENU HAMBURGER -->
+<div id="menu-panel" class="fixed inset-x-0 z-20 hidden" style="top: calc(4rem + env(safe-area-inset-top, 0px));">
+  <div class="mx-auto max-w-[480px] px-4">
+    <nav class="overflow-hidden rounded-2xl bg-slate-800 py-1 text-slate-100 shadow-xl ring-1 ring-white/10" aria-label="Menu utama">
+      <a href="#" data-menu="home" class="block px-5 py-3.5 text-sm font-medium hover:bg-white/10">Beranda</a>
+      <a href="#" data-menu="howto" class="block px-5 py-3.5 text-sm font-medium hover:bg-white/10">Cara Pakai</a>
+      <a href="#" data-menu="about" class="block px-5 py-3.5 text-sm font-medium hover:bg-white/10">Ketentuan Penggunaan</a>
+      <a href="#" data-menu="contact" class="block px-5 py-3.5 text-sm font-medium hover:bg-white/10">Hubungi ikii05_</a>
+    </nav>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="w-full max-w-md rounded-2xl bg-slate-800 p-5 text-slate-100 shadow-2xl ring-1 ring-white/10">
+    <div class="flex items-start justify-between gap-3">
+      <h2 id="modal-title" class="text-lg font-bold"></h2>
+      <button id="modal-close" type="button" class="btn -mr-2 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10" aria-label="Tutup">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="modal-body" class="mt-3 space-y-3 text-sm leading-relaxed"></div>
+    <button id="modal-ok" type="button" class="btn mt-5 w-full rounded-xl bg-emerald-500 py-3 text-sm font-semibold text-[#0f172a] hover:bg-emerald-400">Mengerti</button>
+  </div>
+</div>
+
+<!-- MODAL TEMPEL MANUAL -->
+<div id="paste-modal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="paste-title">
+  <div class="w-full max-w-md rounded-2xl bg-slate-800 p-5 text-slate-100 shadow-2xl ring-1 ring-white/10">
+    <div class="flex items-start justify-between gap-3">
+      <h2 id="paste-title" class="text-lg font-bold">Tempel Tautan</h2>
+      <button id="paste-close" type="button" class="btn -mr-2 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10" aria-label="Tutup">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="mt-2 text-sm text-slate-300">Browser tidak mengizinkan akses clipboard. Tekan lama di kotak, pilih Tempel, lalu ketuk Gunakan Tautan.</p>
+    <textarea id="paste-area" rows="3" class="mt-3 w-full rounded-xl bg-slate-900 p-3 text-sm text-white placeholder-slate-500 ring-1 ring-white/10 focus:outline-none" placeholder="https://..."></textarea>
+    <button id="paste-use" type="button" class="btn mt-4 w-full rounded-xl bg-emerald-500 py-3 text-sm font-semibold text-[#0f172a] hover:bg-emerald-400">Gunakan Tautan</button>
+  </div>
+</div>
+
+<!-- KONTEN UTAMA -->
+<main class="w-full flex-1 px-4 pb-10 pt-10">
+  <h1 class="text-center text-4xl font-extrabold leading-tight">Download Video TikTok &amp; Medsos Lainnya</h1>
+  <p class="mt-3 text-center text-sm text-white/70">TikTok, Instagram, Facebook, X, Threads, YouTube, Pinterest, Reddit, dan lainnya. Gratis &amp; tanpa tanda air.</p>
+
+  <div class="mt-8 flex items-center gap-2 rounded-3xl bg-white/10 p-3 backdrop-blur ring-1 ring-emerald-400/30">
+    <label for="url-input" class="sr-only">Tautan video atau postingan</label>
+    <input id="url-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="Tempel tautan TikTok, IG, FB, X, YouTube, dll"
+      class="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-white placeholder-white/70 focus:outline-none">
+    <button id="paste-btn" type="button" class="btn flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-2.5 text-sm font-semibold text-[#0f172a] shadow hover:bg-emerald-400">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Tempel
+    </button>
+  </div>
+
+  <button id="download-btn" type="button" class="btn mt-4 w-full rounded-2xl border border-emerald-300/40 bg-gradient-to-r from-emerald-500 to-teal-500 py-4 text-lg font-bold text-[#0f172a] shadow-lg shadow-emerald-900/40 hover:brightness-110 disabled:opacity-70">
+    <span id="dl-spinner" class="mr-2 hidden h-5 w-5 animate-spin rounded-full border-2 border-[#0f172a]/30 border-t-[#0f172a] align-[-4px]"></span><span id="dl-label">Download</span>
+  </button>
+
+  <!-- Link APK diatur lewat konstanta APK_URL di bagian <script> -->
+  <a href="#" id="apk-link" class="btn mt-3 block w-full rounded-2xl bg-white/15 py-3.5 text-center text-sm font-semibold ring-1 ring-emerald-400/40 hover:bg-white/20">
+    Download APK ikii05_
+  </a>
+
+  <!-- Platform yang didukung -->
+  <ul class="mt-4 flex flex-wrap justify-center gap-2" aria-label="Platform yang didukung">
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>TikTok</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Instagram</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Facebook</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Twitter / X</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Threads</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>YouTube</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-img"/></svg>Pinterest</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Reddit</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Snapchat</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Likee</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Kwai</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>SnackVideo</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>Douyin</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-play"/></svg>CapCut</li>
+    <li class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/10"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-music"/></svg>SoundCloud</li>
+  </ul>
+
+  <!-- AREA HASIL -->
+  <section id="result-section" class="mt-8 hidden" aria-label="Hasil">
+    <div class="overflow-hidden rounded-2xl p-4 shadow-xl" style="background:#1e293b">
+
+      <!-- Preview -->
+      <div id="r-preview" class="relative aspect-[9/12] overflow-hidden rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 bg-cover bg-center">
+        <span id="r-duration" class="absolute right-2 top-2 rounded-md bg-black/60 px-2 py-0.5 text-xs font-semibold">00:00</span>
+        <button id="r-play" type="button" class="btn absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-emerald-600 shadow-lg" aria-label="Putar pratinjau">
+          <svg class="ml-1 h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+
+      <!-- Author -->
+      <div id="r-author-box" class="mt-4 flex items-center gap-3">
+        <img id="r-avatar" alt="" class="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 object-cover ring-2 ring-white/40">
+        <div class="min-w-0">
+          <p id="r-author" class="truncate font-semibold">@nama_author</p>
+          <div id="r-stats" class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
+            <span class="flex items-center gap-1" title="Suka">
+              <svg class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><span id="r-like">0</span>
+            </span>
+            <span class="flex items-center gap-1" title="Komentar">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><span id="r-comment">0</span>
+            </span>
+            <span class="flex items-center gap-1" title="Bagikan">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span id="r-share">0</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caption -->
+      <p id="r-caption" class="mt-3 break-words text-sm leading-relaxed text-slate-200"></p>
+
+      <!-- Tombol unduh -->
+      <div class="mt-5 flex flex-col gap-3">
+        <button id="dl-sd" type="button" class="btn w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 py-3.5 text-sm font-semibold text-[#0f172a] disabled:opacity-70"><span class="lbl">Tanpa tanda air</span></button>
+
+        <button id="dl-hd" type="button" class="btn w-full rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 py-3.5 text-sm font-semibold text-[#0f172a] disabled:opacity-70"><span class="lbl">Download HD</span></button>
+
+        <button id="dl-photos" type="button" class="btn hidden w-full rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 py-3.5 text-sm font-semibold text-[#0f172a] disabled:opacity-70"><span class="lbl">Unduh Semua Foto</span></button>
+
+        <button id="dl-mp3" type="button" class="btn flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 py-3.5 text-sm font-semibold text-[#0f172a] disabled:opacity-70">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="lbl">Unduh MP3</span>
+        </button>
+      </div>
+
+      <!-- Status unduhan: info ukuran, tombol Batal, bar progres -->
+      <div id="dl-status" class="mt-4 hidden">
+        <div class="flex items-center justify-between gap-3">
+          <p id="dl-info" class="min-w-0 flex-1 truncate text-xs text-slate-300"></p>
+          <button id="dl-cancel" type="button" class="btn hidden shrink-0 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-rose-500">Batal</button>
+        </div>
+        <div id="dl-bar" class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div id="dl-bar-fill" class="h-full rounded-full bg-emerald-400" style="width:0%"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 text-center text-xs text-white/70">
+  <p>© <span id="year">2026</span> ikii05_ Downloader</p>
+  <p class="mt-1 px-6 text-[11px] text-white/50">Tidak berafiliasi dengan TikTok, Meta, X, YouTube, atau platform lainnya.</p>
+</footer>
+
+</div><!-- /#app -->
+
+<div id="toast-box" class="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const input = $('url-input'), dlBtn = $('download-btn'), result = $('result-section');
+  let data = null, busy = false;
+
+  $('year').textContent = new Date().getFullYear();
+
+  // ---------- Link APK ----------
+  // GANTI dengan link GitHub Releases / Vercel kamu (contoh: 'https://github.com/USER/REPO/releases/latest/download/ikii05.apk').
+  // Biarkan kosong ('') jika APK belum tersedia; tombol akan menampilkan info, bukan mengunduh file yang tidak ada.
+  const APK_URL = '';
+  const apkLink = $('apk-link');
+  if (APK_URL) { apkLink.href = APK_URL; apkLink.setAttribute('download', ''); }
+  else apkLink.addEventListener('click', (e) => { e.preventDefault(); toast('Link APK belum tersedia.', 'info'); });
+
+  // ---------- Toast ----------
+  function toast(msg, type = 'success') {
+    const el = document.createElement('div');
+    el.className = 'pointer-events-auto max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-300 translate-y-2 opacity-0 ' +
+      (type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-600' : 'bg-emerald-600');
+    el.textContent = msg;
+    $('toast-box').appendChild(el);
+    requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+    setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, 4000);
+  }
+
+  // ---------- Util ----------
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Platform yang dikenali. Hanya teks yang berisi tautan dari domain ini yang boleh masuk ke input.
+  const PLATFORMS = [
+    { id: 'tiktok', name: 'TikTok', hosts: ['tiktok.com'] },
+    { id: 'instagram', name: 'Instagram', hosts: ['instagram.com', 'instagr.am'] },
+    { id: 'facebook', name: 'Facebook', hosts: ['facebook.com', 'fb.com', 'fb.watch', 'fb.me'] },
+    { id: 'twitter', name: 'Twitter/X', hosts: ['twitter.com', 'x.com', 't.co'] },
+    { id: 'threads', name: 'Threads', hosts: ['threads.net', 'threads.com'] },
+    { id: 'youtube', name: 'YouTube', hosts: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'] },
+    { id: 'pinterest', name: 'Pinterest', hosts: ['pinterest.com', 'pin.it'] },
+    { id: 'reddit', name: 'Reddit', hosts: ['reddit.com', 'redd.it'] },
+    { id: 'snapchat', name: 'Snapchat', hosts: ['snapchat.com'] },
+    { id: 'likee', name: 'Likee', hosts: ['likee.video', 'likee.com'] },
+    { id: 'kwai', name: 'Kwai', hosts: ['kwai.com', 'kw.ai', 'kwai-video.com'] },
+    { id: 'snackvideo', name: 'SnackVideo', hosts: ['snackvideo.com', 'sck.io'] },
+    { id: 'douyin', name: 'Douyin', hosts: ['douyin.com', 'iesdouyin.com'] },
+    { id: 'capcut', name: 'CapCut', hosts: ['capcut.com'] },
+    { id: 'soundcloud', name: 'SoundCloud', hosts: ['soundcloud.com', 'snd.sc'] }
+  ];
+  const platformName = (id) => (PLATFORMS.find((p) => p.id === id) || {}).name || id;
+
+  // Mengembalikan id platform ('tiktok', 'instagram', ...) atau null jika host tidak dikenali.
+  // Contoh host yang cocok: vt.tiktok.com, vm.tiktok.com, www.instagram.com, fb.watch, t.co, youtu.be.
+  function detectPlatform(u) {
+    try {
+      const x = new URL(u);
+      if (x.protocol !== 'https:' && x.protocol !== 'http:') return null;
+      const h = x.hostname.toLowerCase();
+      const p = PLATFORMS.find((p) => p.hosts.some((d) => h === d || h.endsWith('.' + d)));
+      return p ? p.id : null;
+    } catch (e) { return null; }
+  }
+
+  // Cari tautan platform yang didukung di dalam teks (teks "Bagikan" sering berisi kata lain).
+  // Mengembalikan { url, platform } atau null. Teks lain tidak pernah dikembalikan.
+  function findSupportedUrl(text) {
+    for (let t of String(text || '').split(/\s+/)) {
+      t = t.replace(/^[<(\[{'"]+/, '').replace(/[)\]}>.,;!?'"]+$/, '');
+      if (!t || t.indexOf('.') === -1) continue;
+      if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
+      const platform = detectPlatform(t);
+      if (platform && new URL(t).pathname.length > 1) return { url: t, platform };
+    }
+    return null;
+  }
+  const fmtNum = (n) => {
+    n = Number(n) || 0;
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace('.0', '') + 'K';
+    return String(n);
+  };
+  const fmtDur = (s) => {
+    s = Math.max(0, Number(s) || 0);
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  };
+  function setLoading(on) {
+    busy = on;
+    dlBtn.disabled = on;
+    $('dl-spinner').classList.toggle('hidden', !on);
+    $('dl-label').textContent = on ? 'Memproses...' : 'Download';
+  }
+
+  // ---------- Tempel & clipboard ----------
+  // string (bisa kosong) jika berhasil, null jika ditolak/tidak didukung
+  async function readClipboard() {
+    if (!(navigator.clipboard && navigator.clipboard.readText)) return null;
+    try { return (await navigator.clipboard.readText()).trim(); } catch (e) { return null; }
+  }
+
+  const pasteModal = $('paste-modal'), pasteArea = $('paste-area');
+  function openPasteModal() {
+    pasteArea.value = '';
+    pasteModal.classList.remove('hidden'); pasteModal.classList.add('flex');
+    pasteArea.focus();
+  }
+  function closePasteModal() { pasteModal.classList.add('hidden'); pasteModal.classList.remove('flex'); }
+  $('paste-close').addEventListener('click', closePasteModal);
+  pasteModal.addEventListener('click', (e) => { if (e.target === pasteModal) closePasteModal(); });
+  $('paste-use').addEventListener('click', () => {
+    const f = findSupportedUrl(pasteArea.value);
+    if (!f) return toast('Tidak ada tautan platform yang didukung pada teks tersebut.', 'error');
+    input.value = f.url;
+    closePasteModal();
+    toast('Tautan ' + platformName(f.platform) + ' berhasil ditempel.');
+  });
+
+  $('paste-btn').addEventListener('click', async () => {
+    const text = await readClipboard();
+    if (text === null) return openPasteModal();          // clipboard diblokir -> tempel manual
+    if (!text) return toast('Clipboard kosong. Salin tautan video dulu.', 'error');
+    const f = findSupportedUrl(text);
+    if (!f) return toast('Clipboard tidak berisi tautan yang didukung.', 'error');
+    input.value = f.url;                                  // hanya tautan valid yang masuk
+    toast('Tautan ' + platformName(f.platform) + ' berhasil ditempel.');
+  });
+
+  // ---------- Ambil data video (multi-platform) ----------
+  const API_ORIGIN = 'https://www.tikwm.com';
+  const COBALT_APIS = ['https://api.cobalt.tools/', 'https://co.wuk.sh/', 'https://cobalt-api.kwiatekmiki.com/', 'https://api.cobalt.best/'];
+  const NEXORACLE_API = 'https://api.nexoracle.com/downloader/all-in-one?url=';
+  const TIKWM_TIMEOUT = 25000, COBALT_TIMEOUT = 6000, FALLBACK_TIMEOUT = 10000;
+  const GLOBAL_TIMEOUT = 28000;   // batas total satu kali fetchVideo()
+  const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|opus|wav|flac)(\?|$)/i, IMG_EXT = /\.(jpe?g|png|webp|gif|avif)(\?|$)/i;
+
+  const absUrl = (u) => (u && u.startsWith('/') ? API_ORIGIN + u : u || '');
+  const classify = (u, name) => { const n = name || u || ''; return AUDIO_EXT.test(n) ? 'audio' : IMG_EXT.test(n) ? 'image' : 'video'; };
+
+  // Bentuk hasil internal yang sama untuk semua sumber
+  const blankInfo = (platform) => ({ platform, id: '', title: '', authorName: '', authorAvatar: '', cover: '', duration: 0,
+    stats: { like: null, comment: null, share: null }, videoUrl: '', hdUrl: '', musicUrl: '', images: [] });
+
+  const abortErr = () => { try { return new DOMException('Aborted', 'AbortError'); } catch (e) { const x = new Error('Aborted'); x.name = 'AbortError'; return x; } };
+
+  // signal (opsional) = pembatalan dari luar -> AbortError. Timeout sendiri -> Error('timeout').
+  async function fetchJson(url, opts, ms, signal) {
+    if (signal && signal.aborted) throw abortErr();
+    const ctrl = new AbortController();
+    let timedOut = false;
+    const onExt = () => ctrl.abort();
+    if (signal) signal.addEventListener('abort', onExt);
+    const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, ms);
+    try {
+      const res = await fetch(url, Object.assign({}, opts, { signal: ctrl.signal }));
+      if (!res.ok) throw new Error('http-' + res.status);
+      return await res.json();               // timer baru dibersihkan setelah body terbaca
+    } catch (e) {
+      if (signal && signal.aborted) throw abortErr();
+      if (timedOut) throw new Error('timeout');
+      throw e;
+    } finally {
+      clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', onExt);
+    }
+  }
+
+  // Coba langsung dulu; jika gagal jaringan/CORS (TypeError) atau timeout, coba lewat CORS proxy.
+  // Total waktu dibatasi 'ms' (langsung maks. setengahnya, sisanya dibagi untuk proxy).
+  // Error HTTP dari server asli (mis. 400 dari Cobalt) TIDAK memicu proxy.
+  async function fetchJsonWithFallback(url, opts, ms, signal) {
+    opts = opts || {};
+    const isPost = String(opts.method || 'GET').toUpperCase() === 'POST';
+    const proxies = isPost
+      ? [(u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u)]
+      : [(u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u), (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)];
+    const deadline = Date.now() + ms;
+    let lastErr;
+    try { return await fetchJson(url, opts, Math.floor(ms / 2), signal); }
+    catch (e) {
+      if (e.name === 'AbortError' || !(e instanceof TypeError || e.message === 'timeout')) throw e;
+      lastErr = e;
+    }
+    for (const make of proxies) {
+      const left = deadline - Date.now();
+      if (left < 500) break;
+      try { return await fetchJson(make(url), opts, left, signal); }
+      catch (e) { if (e.name === 'AbortError') throw e; lastErr = e; }
+    }
+    throw lastErr;
+  }
+
+  // --- TikTok / Douyin (tikwm) ---
+  async function resolveTikwm(url, platform, signal) {
+    let json;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      json = await fetchJson(API_ORIGIN + '/api/?hd=1&url=' + encodeURIComponent(url), {}, TIKWM_TIMEOUT, signal);
+      const limited = json && json.code !== 0 && /limit/i.test(String(json.msg || ''));
+      if (limited && attempt === 0) { await sleep(1300); continue; }   // API gratis: 1 permintaan/detik
+      if (limited) throw new Error('limit');
+      break;
+    }
+    if (!json || json.code !== 0 || !json.data) throw new Error('api');
+    const d = json.data, a = d.author || {}, o = blankInfo(platform);
+    const photos = Array.isArray(d.images) ? d.images.filter(Boolean) : [];
+    o.id = d.id ? String(d.id) : '';
+    o.title = d.title || '';
+    o.authorName = a.nickname || a.unique_id || '';
+    o.authorAvatar = absUrl(a.avatar);
+    o.cover = absUrl(d.cover || photos[0] || '');
+    o.duration = Number(d.duration) || 0;
+    o.stats = { like: d.digg_count, comment: d.comment_count, share: d.share_count };
+    o.videoUrl = absUrl(d.play); o.hdUrl = absUrl(d.hdplay); o.musicUrl = absUrl(d.music);
+    o.images = photos.map(absUrl);
+    return o;
+  }
+
+  // --- Cobalt (tunnel / redirect / picker) ---
+  function normCobalt(j, platform) {
+    if (!j) return null;
+    const o = blankInfo(platform), st = j.status;
+    if (st === 'tunnel' || st === 'redirect' || st === 'stream') {
+      if (!j.url) return null;
+      const kind = classify(j.url, j.filename);
+      if (kind === 'audio') o.musicUrl = j.url;
+      else if (kind === 'image') { o.images = [j.url]; o.cover = j.url; }
+      else { o.videoUrl = j.url; o.hdUrl = j.url; }               // videoQuality 'max' -> satu file terbaik
+      o.title = String(j.filename || '').replace(/\.[a-z0-9]{2,4}$/i, '');
+      return o;
+    }
+    if (st === 'picker' && Array.isArray(j.picker)) {
+      const items = j.picker.filter((x) => x && x.url);
+      const photos = items.filter((x) => x.type === 'photo'), vids = items.filter((x) => x.type === 'video' || x.type === 'gif');
+      if (photos.length) { o.images = photos.map((x) => x.url); o.cover = items[0].thumb || photos[0].url; }
+      else if (vids.length) { o.videoUrl = o.hdUrl = vids[0].url; o.cover = vids[0].thumb || ''; }
+      if (j.audio) o.musicUrl = j.audio;
+      return (o.images.length || o.videoUrl || o.musicUrl) ? o : null;
+    }
+    return null;                                                  // status 'error' dll
+  }
+
+  // Semua instance Cobalt dicoba bersamaan; yang pertama sukses menang (maks. ~COBALT_TIMEOUT).
+  async function resolveCobalt(url, platform, signal) {
+    const stop = new AbortController();
+    const onExt = () => stop.abort();
+    if (signal) { if (signal.aborted) throw abortErr(); signal.addEventListener('abort', onExt); }
+    const body = JSON.stringify({ url, videoQuality: 'max', downloadMode: 'auto' });
+    const tries = COBALT_APIS.map(async (api) => {
+      const j = await fetchJsonWithFallback(api, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body
+      }, COBALT_TIMEOUT, stop.signal);
+      const info = normCobalt(j, platform);
+      if (!info) throw new Error('resolve-failed');
+      return info;
+    });
+    try { return await Promise.any(tries); }
+    catch (e) {
+      if (signal && signal.aborted) throw abortErr();
+      const errs = (e && e.errors) || [];
+      throw errs.find((x) => x && x.message !== 'resolve-failed' && x.name !== 'AbortError') || new Error('resolve-failed');
+    } finally {
+      stop.abort();                                               // batalkan instance yang masih berjalan
+      if (signal) signal.removeEventListener('abort', onExt);
+    }
+  }
+
+  // --- Fallback API publik (bentuk respons tidak pasti, jadi dibaca longgar) ---
+  async function resolveNexo(url, platform, signal) {
+    const j = await fetchJsonWithFallback(NEXORACLE_API + encodeURIComponent(url), {}, FALLBACK_TIMEOUT, signal);
+    if (!j || j.status === false || j.error) throw new Error('resolve-failed');
+    const r = j.result || j.data || j, o = blankInfo(platform), found = [];
+    (function walk(v, k) {
+      if (typeof v === 'string') { if (/^https?:\/\//i.test(v)) found.push([k.toLowerCase(), v]); }
+      else if (Array.isArray(v)) v.forEach((x) => walk(x, k));
+      else if (v && typeof v === 'object') Object.keys(v).forEach((kk) => walk(v[kk], kk));
+    })(r, '');
+    for (const [k, u] of found) {
+      if (/avatar|profile/.test(k)) o.authorAvatar = o.authorAvatar || u;
+      else if (/thumb|cover|poster|preview/.test(k)) o.cover = o.cover || u;
+      else if (AUDIO_EXT.test(u) || /audio|music|mp3/.test(k)) o.musicUrl = o.musicUrl || u;
+      else if (IMG_EXT.test(u) || /image|photo|pic/.test(k)) o.images.push(u);
+      else if (/hd|high|1080|720|best/.test(k)) o.hdUrl = o.hdUrl || u;
+      else o.videoUrl = o.videoUrl || u;
+    }
+    if (o.videoUrl || o.hdUrl) { o.cover = o.cover || o.images[0] || ''; o.images = []; }   // video menang atas gambar
+    if (!(o.videoUrl || o.hdUrl || o.images.length || o.musicUrl)) throw new Error('resolve-failed');
+    const str = (...keys) => { for (const k of keys) if (typeof r[k] === 'string' && r[k]) return r[k]; return ''; };
+    o.title = str('title', 'caption', 'description', 'desc', 'text');
+    o.authorName = str('author', 'username', 'nickname', 'uploader') || (r.author && (r.author.name || r.author.nickname)) || '';
+    return o;
+  }
+
+  // TikTok/Douyin: tikwm -> Cobalt -> fallback. Lainnya: Cobalt -> fallback.
+  async function resolveMedia(url, platform, signal) {
+    let primaryErr = null;
+    const aborted = () => { if (signal && signal.aborted) throw abortErr(); };
+    if (platform === 'tiktok' || platform === 'douyin') {
+      try { return await resolveTikwm(url, platform, signal); } catch (e) { aborted(); primaryErr = e; }
+    }
+    try { return await resolveCobalt(url, platform, signal); } catch (e) { aborted(); /* lanjut ke fallback */ }
+    try { return await resolveNexo(url, platform, signal); } catch (e) { aborted(); /* semua gagal */ }
+    throw primaryErr || new Error('resolve-failed');
+  }
+
+  async function fetchVideo() {
+    if (busy) return;
+    if (job) return toast('Selesaikan atau batalkan unduhan dulu.', 'error');
+    const raw = input.value.trim();
+    if (!raw) return toast('Tempel tautan video dulu.', 'error');
+    const f = findSupportedUrl(raw);
+    if (!f) return toast('Tautan tidak valid atau platform belum didukung.', 'error');
+    input.value = f.url;
+
+    result.classList.add('hidden');
+    setLoading(true);
+    const gctrl = new AbortController();
+    let globalTimedOut = false;
+    const gtimer = setTimeout(() => { globalTimedOut = true; gctrl.abort(); }, GLOBAL_TIMEOUT);
+    try {
+      data = await resolveMedia(f.url, f.platform, gctrl.signal);
+      render(data);
+      toast('Ditemukan di ' + platformName(f.platform) + '!');
+    } catch (e) {
+      let msg = 'Gagal mengambil video. Coba lagi beberapa saat.';
+      if (globalTimedOut || e.name === 'AbortError' || e.message === 'timeout') msg = 'Permintaan terlalu lama. Coba lagi.';
+      else if (e.message === 'api') msg = 'Video tidak ditemukan. Pastikan tautan benar dan videonya publik.';
+      else if (e.message === 'limit') msg = 'Server sedang sibuk. Tunggu beberapa detik lalu coba lagi.';
+      else if (e.message === 'resolve-failed') msg = 'Semua server gagal memproses tautan ini. Pastikan postingan publik, lalu coba lagi nanti.';
+      else if (/^http-429/.test(e.message)) msg = 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.';
+      else if (e instanceof TypeError) msg = 'Tidak bisa terhubung ke server. Periksa koneksi internet Anda.';
+      toast(msg, 'error');
+    } finally {
+      clearTimeout(gtimer);
+      setLoading(false);
+    }
+  }
+  dlBtn.addEventListener('click', fetchVideo);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') fetchVideo(); });
+
+  function render(d) {
+    const isPhotoPost = d.images.length > 0;
+    const audioOnly = !isPhotoPost && !d.videoUrl && !d.hdUrl && !!d.musicUrl;
+    const name = d.authorName || '';
+    const st = d.stats || {};
+    const hasAuthor = !!(name || d.authorAvatar);
+    const hasStats = [st.like, st.comment, st.share].some((v) => v !== null && v !== undefined);
+
+    $('r-duration').textContent = isPhotoPost ? d.images.length + ' foto' : fmtDur(d.duration);
+    $('r-duration').classList.toggle('hidden', !isPhotoPost && !d.duration);
+    $('r-author-box').classList.toggle('hidden', !hasAuthor);          // tanpa author -> blok author + statistik disembunyikan
+    $('r-stats').classList.toggle('hidden', !hasStats);
+    $('r-author').textContent = name || 'Tanpa nama';
+    const av = $('r-avatar');
+    av.alt = name;
+    av.onerror = () => { av.removeAttribute('src'); };
+    if (d.authorAvatar) av.src = d.authorAvatar; else av.removeAttribute('src');
+    $('r-like').textContent = fmtNum(st.like);
+    $('r-comment').textContent = fmtNum(st.comment);
+    $('r-share').textContent = fmtNum(st.share);
+    $('r-caption').textContent = d.title || '(Tanpa keterangan)';
+
+    const cover = d.cover || '';
+    $('r-preview').style.backgroundImage = cover
+      ? 'url("' + cover.replace(/["\\\s]/g, (c) => encodeURIComponent(c)) + '")' : '';
+    $('r-preview').querySelectorAll('video').forEach((v) => v.remove());
+
+    // Video (bukan foto): "Tanpa tanda air" dan "Download HD" selalu tampil
+    $('r-play').classList.toggle('hidden', isPhotoPost || audioOnly);
+    $('dl-sd').classList.toggle('hidden', isPhotoPost || audioOnly);
+    $('dl-hd').classList.toggle('hidden', isPhotoPost || audioOnly);
+    $('dl-photos').classList.toggle('hidden', !isPhotoPost);
+    if (isPhotoPost) $('dl-photos').querySelector('.lbl').textContent = 'Unduh Semua Foto (' + d.images.length + ')';
+    $('dl-mp3').classList.toggle('hidden', !d.musicUrl);
+
+    hideStatus();
+    result.classList.remove('hidden');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ---------- Unduh otomatis (fetch -> blob -> <a download>) ----------
+  // Isi CUSTOM_PROXY jika punya proxy sendiri; dipakai PALING AWAL sebelum URL langsung.
+  // Contoh: 'https://proxy-saya.workers.dev/?url=' (URL asli ditambahkan ter-encode di belakangnya)
+  // atau dengan penanda: 'https://proxy-saya.dev/get/{url}'. Kosong = tidak dipakai.
+  const CUSTOM_PROXY = '';
+  const DIRECT_TIMEOUT = 12000;   // URL langsung: batas menunggu respons server
+  const STALL_TIMEOUT = 20000;    // tidak ada data masuk selama 20 dtk -> abort (timer di-reset tiap chunk)
+  const MAX_TOTAL_TIMEOUT = 600000; // batas mutlak 10 menit per percobaan
+
+  // Codetabs paling akhir karena ada batas ukuran file.
+  const PROXIES = [
+    (u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+    (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+    (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+  ];
+
+  // Urutan: [proxy kustom] -> URL langsung -> corsproxy.io -> allorigins -> codetabs
+  function buildServers(url) {
+    const list = [], cp = String(CUSTOM_PROXY || '').trim();
+    if (cp) list.push({ url: cp.indexOf('{url}') > -1 ? cp.replace('{url}', encodeURIComponent(url)) : cp + encodeURIComponent(url), headMs: STALL_TIMEOUT });
+    list.push({ url, headMs: DIRECT_TIMEOUT });
+    PROXIES.forEach((make) => list.push({ url: make(url), headMs: STALL_TIMEOUT }));
+    return list;
+  }
+
+  function saveBlob(blob, name) {
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 60000);
+  }
+
+  const fmtSize = (b) => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+  function fmtEta(s) {
+    s = Math.max(1, Math.round(s));
+    if (s < 60) return s + ' dtk';
+    if (s < 3600) return Math.floor(s / 60) + ' mnt ' + (s % 60) + ' dtk';
+    return Math.floor(s / 3600) + ' j ' + Math.floor((s % 3600) / 60) + ' mnt';
+  }
+
+  // Satu percobaan unduh. ctx: { signal, onHeaders(total), onBytes(got) }
+  // Timer stall (20 dtk tanpa data) di-reset tiap chunk; batas mutlak 10 menit.
+  // Semua timer baru dibersihkan di finally, setelah seluruh isi file selesai dibaca.
+  async function fetchOnce(target, mime, ctx, headMs) {
+    const ctrl = new AbortController();
+    let why = '', stallTimer = null;
+    const onExt = () => { why = 'cancel'; ctrl.abort(); };
+    if (ctx.signal) {
+      if (ctx.signal.aborted) throw new Error('cancelled');
+      ctx.signal.addEventListener('abort', onExt);
+    }
+    const armStall = (ms) => { clearTimeout(stallTimer); stallTimer = setTimeout(() => { why = 'timeout'; ctrl.abort(); }, ms); };
+    const maxTimer = setTimeout(() => { why = 'timeout'; ctrl.abort(); }, MAX_TOTAL_TIMEOUT);
+    armStall(headMs);                                                 // menunggu respons server
+    try {
+      const res = await fetch(target, { signal: ctrl.signal });
+      armStall(STALL_TIMEOUT);                                        // header diterima, sekarang tunggu data
+      if (!res.ok) throw new Error('http-' + res.status);
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (/text\/html|application\/json/.test(ct)) throw new Error('bad-content');   // halaman error dari proxy
+      const type = mime || ct;
+      const total = Number(res.headers.get('content-length')) || 0;
+      if (ctx.onHeaders) ctx.onHeaders(total);
+      let blob;
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader(), chunks = []; let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value); got += value.length;
+          armStall(STALL_TIMEOUT);                                    // ada data masuk -> reset timer stall
+          if (ctx.onBytes) ctx.onBytes(got);
+        }
+        blob = new Blob(chunks, { type });
+      } else {
+        const b = await res.blob();
+        blob = new Blob([b], { type });
+        if (ctx.onBytes) ctx.onBytes(blob.size);
+      }
+      if (!blob.size) throw new Error('empty');
+      return blob;
+    } catch (e) {
+      if (why === 'cancel') throw new Error('cancelled');
+      if (why === 'timeout') throw new Error('timeout');
+      throw e;
+    } finally {
+      clearTimeout(maxTimer);
+      clearTimeout(stallTimer);
+      if (ctx.signal) ctx.signal.removeEventListener('abort', onExt);
+    }
+  }
+
+  // ctx tambahan: onServer(i, n) dipanggil sebelum tiap server dicoba
+  async function getBlob(url, mime, ctx) {
+    ctx = ctx || {};
+    const servers = buildServers(url);
+    let lastErr;
+    for (let i = 0; i < servers.length; i++) {
+      if (ctx.signal && ctx.signal.aborted) throw new Error('cancelled');
+      if (ctx.onServer) ctx.onServer(i + 1, servers.length);
+      try { return await fetchOnce(servers[i].url, mime, ctx, servers[i].headMs); }
+      catch (e) { if (e.message === 'cancelled') throw e; lastErr = e; }
+    }
+    throw lastErr || new Error('download-failed');
+  }
+
+  // ---------- Status unduhan (progres, kecepatan, sisa waktu, Batal) ----------
+  const statusBox = $('dl-status'), infoEl = $('dl-info'), cancelBtn = $('dl-cancel'), bar = $('dl-bar'), barFill = $('dl-bar-fill');
+  const dlActions = ['dl-sd', 'dl-hd', 'dl-photos', 'dl-mp3'].map($);
+  let job = null;
+
+  function hideStatus() { statusBox.classList.add('hidden'); }
+
+  function startJob(btn, kind) {
+    const lbl = btn.querySelector('.lbl');
+    const j = { ctrl: new AbortController(), lbl, orig: lbl.textContent, kind, prefix: '',
+      server: 1, servers: 1, got: 0, total: 0, phase: 'connect', speed: 0, lastT: performance.now(), lastGot: 0, tick: 0, timer: 0 };
+    j.ctx = {
+      signal: j.ctrl.signal,
+      onServer: (i, n) => { j.server = i; j.servers = n; j.got = 0; j.total = 0; j.phase = 'connect'; j.speed = 0; j.lastGot = 0; j.lastT = performance.now(); },
+      onHeaders: (t) => { j.total = t; },
+      onBytes: (g) => { j.got = g; j.phase = 'transfer'; }
+    };
+    job = j;
+    dlActions.forEach((b) => { b.disabled = true; });
+    statusBox.classList.remove('hidden'); bar.classList.remove('hidden'); cancelBtn.classList.remove('hidden');
+    renderJob(j);
+    j.timer = setInterval(() => renderJob(j), 400);
+    return j;
+  }
+
+  function renderJob(j) {
+    const now = performance.now(), dt = (now - j.lastT) / 1000;
+    if (j.phase === 'transfer' && dt > 0) {
+      const inst = Math.max(0, (j.got - j.lastGot) / dt);
+      j.speed = j.speed ? j.speed * 0.6 + inst * 0.4 : inst;
+    }
+    j.lastT = now; j.lastGot = j.got; j.tick++;
+    const dots = '.'.repeat(j.tick % 4).padEnd(3, '\u00a0');
+    const base = j.prefix || 'Mengunduh', kbps = Math.round(j.speed / 1024);
+    let text, pct = -1;
+    if (j.phase === 'connect') {
+      text = (j.server > 1 ? 'Mencoba server ' + j.server + '/' + j.servers : base) + dots;
+    } else if (j.total) {
+      pct = Math.min(99, Math.floor(j.got / j.total * 100));
+      text = base + '... ' + pct + '%';
+      if (kbps > 0) {
+        text += ' \u2022 ' + kbps + ' KB/s';
+        const eta = (j.total - j.got) / j.speed;
+        if (isFinite(eta) && j.got < j.total) text += ' \u2022 sisa ' + fmtEta(eta);
+      }
+    } else {
+      text = base + dots + ' \u2022 ' + fmtSize(j.got) + (kbps > 0 ? ' \u2022 ' + kbps + ' KB/s' : '');   // tanpa persen
+    }
+    j.lbl.textContent = text;
+    if (pct >= 0) { bar.classList.remove('bar-indet'); barFill.style.width = pct + '%'; }
+    else { bar.classList.add('bar-indet'); barFill.style.width = ''; }
+    let info = j.kind;
+    if (j.total) info += ' \u2022 ' + fmtSize(j.total);
+    if (j.server > 1) info += ' \u2022 server ' + j.server + '/' + j.servers;
+    infoEl.textContent = info;
+  }
+
+  function endJob(j, ok) {
+    clearInterval(j.timer);
+    j.lbl.textContent = j.orig;
+    dlActions.forEach((b) => { b.disabled = false; });
+    cancelBtn.classList.add('hidden');
+    bar.classList.remove('bar-indet');
+    if (ok && j.total) { infoEl.textContent = j.kind + ' \u2022 ' + fmtSize(j.total) + ' \u2022 selesai'; bar.classList.add('hidden'); }
+    else hideStatus();
+    job = null;
+  }
+
+  cancelBtn.addEventListener('click', () => { if (job) job.ctrl.abort(); });
+
+  const fileId = () => (data && data.id ? String(data.id) : String(Date.now()));
+
+  async function downloadFile(btn, rawUrl, filename, mime, kind, failMsg) {
+    const url = absUrl(rawUrl);
+    if (!url) return toast('Tautan unduhan tidak tersedia untuk video ini.', 'error');
+    if (job) return;
+    const j = startJob(btn, kind);
+    let ok = false;
+    try {
+      const blob = await getBlob(url, mime, j.ctx);
+      saveBlob(blob, filename);
+      ok = true;
+      toast('Unduhan dimulai. Cek notifikasi atau folder Download.');
+    } catch (e) {
+      if (e.message === 'cancelled') toast('Unduhan dibatalkan', 'info');
+      else toast(failMsg || FAIL_OTHER, 'error');
+    } finally {
+      endJob(j, ok);
+    }
+  }
+
+  async function downloadPhotos(btn) {
+    const photos = data && Array.isArray(data.images) ? data.images.filter(Boolean) : [];
+    if (!photos.length) return toast('Foto tidak tersedia.', 'error');
+    if (job) return;
+    const j = startJob(btn, 'Foto');
+    let ok = 0, cancelled = false;
+    try {
+      for (let i = 0; i < photos.length; i++) {
+        j.kind = 'Foto ' + (i + 1) + '/' + photos.length;
+        j.prefix = 'Mengunduh foto ' + (i + 1) + '/' + photos.length;
+        try {
+          const blob = await getBlob(absUrl(photos[i]), '', j.ctx);
+          const ext = /png/.test(blob.type) ? 'png' : /webp/.test(blob.type) ? 'webp' : 'jpg';
+          saveBlob(blob, 'ikii05_' + fileId() + '_' + (i + 1) + '.' + ext);
+          ok++;
+          await sleep(400);
+        } catch (e) { if (e.message === 'cancelled') { cancelled = true; break; } /* lanjut ke foto berikutnya */ }
+        if (j.ctrl.signal.aborted) { cancelled = true; break; }
+      }
+    } finally {
+      endJob(j, false);
+    }
+    if (cancelled) return toast('Unduhan dibatalkan', 'info');
+    if (ok === photos.length) toast('Semua foto diunduh.');
+    else if (ok) toast(ok + ' dari ' + photos.length + ' foto berhasil diunduh.', 'error');
+    else toast(FAIL_OTHER, 'error');
+  }
+
+  const FAIL_VIDEO = 'Gagal mengunduh. Coba lagi atau gunakan kualitas standar.';
+  const FAIL_OTHER = 'Gagal mengunduh. Coba lagi beberapa saat.';
+
+  // Tanpa tanda air: videoUrl -> hdUrl. HD: hdUrl -> videoUrl. Gagal total tidak membuka tab/web lain.
+  $('dl-sd').addEventListener('click', (e) => data && downloadFile(e.currentTarget, data.videoUrl || data.hdUrl, 'ikii05_' + fileId() + '.mp4', 'video/mp4', 'Tanpa tanda air', FAIL_VIDEO));
+  $('dl-hd').addEventListener('click', (e) => {
+    if (!data || job) return;
+    if (!data.hdUrl && data.videoUrl) toast('Video ini tidak punya versi HD terpisah, mengunduh kualitas terbaik yang tersedia.', 'info');
+    downloadFile(e.currentTarget, data.hdUrl || data.videoUrl,
+      'ikii05_' + fileId() + (data.hdUrl ? '_HD' : '') + '.mp4', 'video/mp4', 'HD', FAIL_VIDEO);
+  });
+  $('dl-mp3').addEventListener('click', (e) => data && downloadFile(e.currentTarget, data.musicUrl, 'ikii05_' + fileId() + '.mp3', 'audio/mpeg', 'MP3', FAIL_OTHER));
+  $('dl-photos').addEventListener('click', (e) => downloadPhotos(e.currentTarget));
+
+  // Tombol play: putar pratinjau langsung di kartu
+  $('r-play').addEventListener('click', (e) => {
+    const src = data && (data.videoUrl || data.hdUrl);
+    if (!src) return toast('Pratinjau tidak tersedia.', 'error');
+    const v = document.createElement('video');
+    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.className = 'absolute inset-0 h-full w-full bg-black object-contain';
+    v.addEventListener('error', () => { v.remove(); $('r-play').classList.remove('hidden'); toast('Pratinjau gagal dimuat. Coba langsung unduh.', 'error'); });
+    $('r-preview').appendChild(v);
+    e.currentTarget.classList.add('hidden');
+  });
+
+  // ---------- Modal ----------
+  const modal = $('modal');
+  let lastFocus = null;
+  function openModal(title, html) {
+    lastFocus = document.activeElement;
+    $('modal-title').textContent = title;
+    $('modal-body').innerHTML = html;      // hanya string statis dari kode ini
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+    $('modal-ok').focus();
+  }
+  function closeModal() {
+    modal.classList.add('hidden'); modal.classList.remove('flex');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('modal-close').addEventListener('click', closeModal);
+  $('modal-ok').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  $('modal-body').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('Username disalin.'); }
+    catch (err) { toast('Tidak bisa menyalin otomatis. Tekan lama teks untuk menyalin.', 'error'); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeModal(); closePasteModal(); closeMenu(); }
+    // jaga fokus tetap di dalam modal
+    if (e.key === 'Tab' && !modal.classList.contains('hidden')) {
+      const f = modal.querySelectorAll('button');
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ---------- PWA: instal aplikasi ----------
+  let deferredPrompt = null;
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (isStandalone()) $('install-btn').classList.add('hidden');
+
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    $('install-btn').classList.add('hidden');
+    toast('Aplikasi ikii05_ berhasil dipasang!');
+  });
+
+  $('install-btn').addEventListener('click', async () => {
+    if (isStandalone()) return toast('Aplikasi sudah terpasang di perangkatmu.');
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      return;
+    }
+    openModal('Tambahkan ke Layar Utama',
+      '<p>Browser ini belum bisa memasang aplikasi otomatis. Ikuti langkah berikut:</p>' +
+      '<div><p class="font-semibold">iPhone / iPad (Safari)</p><ol class="ml-5 list-decimal"><li>Ketuk ikon <b>Bagikan</b> di bagian bawah.</li><li>Pilih <b>Tambahkan ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>.</li></ol></div>' +
+      '<div><p class="font-semibold">Android (Chrome)</p><ol class="ml-5 list-decimal"><li>Ketuk menu <b><svg class="inline h-4 w-4 align-[-3px]" viewBox="0 0 24 24" fill="currentColor" aria-label="tiga titik"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></b> di pojok kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Konfirmasi dengan <b>Instal</b>.</li></ol></div>');
+  });
+
+  // ---------- Menu hamburger ----------
+  const menu = $('menu-panel'), menuBtn = $('menu-btn');
+  function closeMenu() { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
+  menu.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-menu]');
+    if (!a) return;
+    e.preventDefault(); closeMenu();
+    const act = a.dataset.menu;
+    if (act === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (act === 'contact') openModal('Hubungi ikii05_',
+      '<p>Hubungi lewat Telegram:</p><p class="select-all text-base font-semibold text-emerald-300">@ikii05_</p>' +
+      '<button type="button" data-copy="@ikii05_" class="btn w-full rounded-xl bg-white/10 py-3 text-sm font-semibold hover:bg-white/20">Salin username</button>');
+    else if (act === 'about') openModal('Ketentuan Penggunaan',
+      '<p>Gunakan layanan ini hanya untuk video milik sendiri atau yang Anda punya izin untuk menyimpannya.</p>' +
+      '<p>Video tetap menjadi hak cipta pembuat aslinya. Dilarang mengunggah ulang karya orang lain tanpa izin.</p>' +
+      '<p>Layanan ini tidak berafiliasi dengan TikTok atau ByteDance. Hanya video publik yang bisa diunduh.</p>');
+    else openModal('Cara Pakai',
+      '<ol class="ml-5 list-decimal space-y-1"><li>Buka aplikasi (TikTok, Instagram, YouTube, dll), ketuk <b>Bagikan</b> pada video, lalu <b>Salin tautan</b>.</li><li>Buka ikii05_ dan ketuk <b>Tempel</b>.</li><li>Ketuk <b>Download</b> dan tunggu hasilnya muncul.</li><li>Pilih tanpa tanda air, HD, atau MP3.</li></ol>');
+  });
+
+  // ---------- Service worker (mode offline & instal PWA) ----------
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>
