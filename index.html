@@ -124,8 +124,8 @@
     <span id="dl-spinner" class="mr-2 hidden h-5 w-5 animate-spin rounded-full border-2 border-[#0f172a]/30 border-t-[#0f172a] align-[-4px]"></span><span id="dl-label">Download</span>
   </button>
 
-  <!-- Link APK diatur lewat konstanta APK_URL di bagian <script> -->
-  <a href="#" id="apk-link" class="btn mt-3 block w-full rounded-2xl bg-white/15 py-3.5 text-center text-sm font-semibold ring-1 ring-emerald-400/40 hover:bg-white/20">
+  <!-- Ganti URL APK di bawah dengan link unduhan APK yang sebenarnya -->
+  <a href="https://ikii05.github.io/apk/ikiitok.apk" id="apk-link" download class="btn mt-3 block w-full rounded-2xl bg-white/15 py-3.5 text-center text-sm font-semibold ring-1 ring-emerald-400/40 hover:bg-white/20">
     Download APK ikii05_
   </a>
 
@@ -211,7 +211,7 @@
 <!-- FOOTER -->
 <footer class="pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 text-center text-xs text-white/70">
   <p>© <span id="year">2026</span> ikii05_ Downloader</p>
-  <p class="mt-1 px-6 text-[11px] text-white/50">Tidak berafiliasi dengan TikTok, Meta, X, YouTube, atau platform lainnya.</p>
+  <p class="mt-1 px-6 text-[11px] text-white/50">Tidak berafiliasi dengan TikTok. Hormati hak cipta pembuat konten.</p>
 </footer>
 
 </div><!-- /#app -->
@@ -225,14 +225,6 @@
   let data = null, busy = false;
 
   $('year').textContent = new Date().getFullYear();
-
-  // ---------- Link APK ----------
-  // GANTI dengan link GitHub Releases / Vercel kamu (contoh: 'https://github.com/USER/REPO/releases/latest/download/ikii05.apk').
-  // Biarkan kosong ('') jika APK belum tersedia; tombol akan menampilkan info, bukan mengunduh file yang tidak ada.
-  const APK_URL = '';
-  const apkLink = $('apk-link');
-  if (APK_URL) { apkLink.href = APK_URL; apkLink.setAttribute('download', ''); }
-  else apkLink.addEventListener('click', (e) => { e.preventDefault(); toast('Link APK belum tersedia.', 'info'); });
 
   // ---------- Toast ----------
   function toast(msg, type = 'success') {
@@ -346,10 +338,31 @@
   // ---------- Ambil data video (multi-platform) ----------
   const API_ORIGIN = 'https://www.tikwm.com';
   const COBALT_APIS = ['https://api.cobalt.tools/', 'https://co.wuk.sh/', 'https://cobalt-api.kwiatekmiki.com/', 'https://api.cobalt.best/'];
-  const NEXORACLE_API = 'https://api.nexoracle.com/downloader/all-in-one?url=';
-  const TIKWM_TIMEOUT = 25000, COBALT_TIMEOUT = 6000, FALLBACK_TIMEOUT = 10000;
-  const GLOBAL_TIMEOUT = 28000;   // batas total satu kali fetchVideo()
+  const TIKWM_TIMEOUT = 25000, COBALT_TIMEOUT = 15000;
   const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|opus|wav|flac)(\?|$)/i, IMG_EXT = /\.(jpe?g|png|webp|gif|avif)(\?|$)/i;
+  const VIDEO_EXT = /\.(mp4|mov|webm|m4v|mkv)(\?|$)/i;
+  const SKIP_KEYS = /^(source|original_url|permalink|page_url|share_url|embed|embed_url|profile_url|web_url)$/i;
+  const GET_TIMEOUT = 7000, RESOLVE_MAX = 12000;
+
+  // Resolver GET publik. Instagram: IG_APIS dulu, lalu ALL_APIS. Platform lain: ALL_APIS.
+  const IG_APIS = [
+    'https://api.ryzendesu.vip/api/downloader/igdl?url=',
+    'https://api.betabotz.eu.org/api/download/igdl?url=',
+    'https://api.agatz.xyz/api/instagram?url=',
+    'https://api.nexoracle.com/downloader/instagram?url='
+  ];
+  const ALL_APIS = [
+    'https://api.ryzendesu.vip/api/downloader/all?url=',
+    'https://api.betabotz.eu.org/api/download/all?url=',
+    'https://api.nexoracle.com/downloader/all-in-one?url='
+  ];
+  // Urutan rute: langsung -> allorigins -> corsproxy -> codetabs
+  const PROXY_ROUTES = [
+    (u) => u,
+    (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+    (u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+    (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+  ];
 
   const absUrl = (u) => (u && u.startsWith('/') ? API_ORIGIN + u : u || '');
   const classify = (u, name) => { const n = name || u || ''; return AUDIO_EXT.test(n) ? 'audio' : IMG_EXT.test(n) ? 'image' : 'video'; };
@@ -358,60 +371,20 @@
   const blankInfo = (platform) => ({ platform, id: '', title: '', authorName: '', authorAvatar: '', cover: '', duration: 0,
     stats: { like: null, comment: null, share: null }, videoUrl: '', hdUrl: '', musicUrl: '', images: [] });
 
-  const abortErr = () => { try { return new DOMException('Aborted', 'AbortError'); } catch (e) { const x = new Error('Aborted'); x.name = 'AbortError'; return x; } };
-
-  // signal (opsional) = pembatalan dari luar -> AbortError. Timeout sendiri -> Error('timeout').
-  async function fetchJson(url, opts, ms, signal) {
-    if (signal && signal.aborted) throw abortErr();
-    const ctrl = new AbortController();
-    let timedOut = false;
-    const onExt = () => ctrl.abort();
-    if (signal) signal.addEventListener('abort', onExt);
-    const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, ms);
+  async function fetchJson(url, opts, ms) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), ms);
     try {
       const res = await fetch(url, Object.assign({}, opts, { signal: ctrl.signal }));
       if (!res.ok) throw new Error('http-' + res.status);
       return await res.json();               // timer baru dibersihkan setelah body terbaca
-    } catch (e) {
-      if (signal && signal.aborted) throw abortErr();
-      if (timedOut) throw new Error('timeout');
-      throw e;
-    } finally {
-      clearTimeout(timer);
-      if (signal) signal.removeEventListener('abort', onExt);
-    }
-  }
-
-  // Coba langsung dulu; jika gagal jaringan/CORS (TypeError) atau timeout, coba lewat CORS proxy.
-  // Total waktu dibatasi 'ms' (langsung maks. setengahnya, sisanya dibagi untuk proxy).
-  // Error HTTP dari server asli (mis. 400 dari Cobalt) TIDAK memicu proxy.
-  async function fetchJsonWithFallback(url, opts, ms, signal) {
-    opts = opts || {};
-    const isPost = String(opts.method || 'GET').toUpperCase() === 'POST';
-    const proxies = isPost
-      ? [(u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u)]
-      : [(u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u), (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)];
-    const deadline = Date.now() + ms;
-    let lastErr;
-    try { return await fetchJson(url, opts, Math.floor(ms / 2), signal); }
-    catch (e) {
-      if (e.name === 'AbortError' || !(e instanceof TypeError || e.message === 'timeout')) throw e;
-      lastErr = e;
-    }
-    for (const make of proxies) {
-      const left = deadline - Date.now();
-      if (left < 500) break;
-      try { return await fetchJson(make(url), opts, left, signal); }
-      catch (e) { if (e.name === 'AbortError') throw e; lastErr = e; }
-    }
-    throw lastErr;
+    } finally { clearTimeout(timer); }
   }
 
   // --- TikTok / Douyin (tikwm) ---
-  async function resolveTikwm(url, platform, signal) {
+  async function resolveTikwm(url, platform) {
     let json;
     for (let attempt = 0; attempt < 2; attempt++) {
-      json = await fetchJson(API_ORIGIN + '/api/?hd=1&url=' + encodeURIComponent(url), {}, TIKWM_TIMEOUT, signal);
+      json = await fetchJson(API_ORIGIN + '/api/?hd=1&url=' + encodeURIComponent(url), {}, TIKWM_TIMEOUT);
       const limited = json && json.code !== 0 && /limit/i.test(String(json.msg || ''));
       if (limited && attempt === 0) { await sleep(1300); continue; }   // API gratis: 1 permintaan/detik
       if (limited) throw new Error('limit');
@@ -456,69 +429,154 @@
     return null;                                                  // status 'error' dll
   }
 
-  // Semua instance Cobalt dicoba bersamaan; yang pertama sukses menang (maks. ~COBALT_TIMEOUT).
-  async function resolveCobalt(url, platform, signal) {
-    const stop = new AbortController();
-    const onExt = () => stop.abort();
-    if (signal) { if (signal.aborted) throw abortErr(); signal.addEventListener('abort', onExt); }
-    const body = JSON.stringify({ url, videoQuality: 'max', downloadMode: 'auto' });
-    const tries = COBALT_APIS.map(async (api) => {
-      const j = await fetchJsonWithFallback(api, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body
-      }, COBALT_TIMEOUT, stop.signal);
-      const info = normCobalt(j, platform);
-      if (!info) throw new Error('resolve-failed');
-      return info;
-    });
-    try { return await Promise.any(tries); }
-    catch (e) {
-      if (signal && signal.aborted) throw abortErr();
-      const errs = (e && e.errors) || [];
-      throw errs.find((x) => x && x.message !== 'resolve-failed' && x.name !== 'AbortError') || new Error('resolve-failed');
-    } finally {
-      stop.abort();                                               // batalkan instance yang masih berjalan
-      if (signal) signal.removeEventListener('abort', onExt);
+  async function resolveCobalt(url, platform) {
+    let lastErr = new Error('resolve-failed');
+    for (const api of COBALT_APIS) {
+      try {
+        const j = await fetchJson(api, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, videoQuality: 'max', downloadMode: 'auto' })
+        }, COBALT_TIMEOUT);
+        const info = normCobalt(j, platform);
+        if (info) return info;
+        lastErr = new Error('resolve-failed');
+      } catch (e) { lastErr = e; }                                // coba instance berikutnya
     }
+    throw lastErr;
   }
 
-  // --- Fallback API publik (bentuk respons tidak pasti, jadi dibaca longgar) ---
-  async function resolveNexo(url, platform, signal) {
-    const j = await fetchJsonWithFallback(NEXORACLE_API + encodeURIComponent(url), {}, FALLBACK_TIMEOUT, signal);
-    if (!j || j.status === false || j.error) throw new Error('resolve-failed');
-    const r = j.result || j.data || j, o = blankInfo(platform), found = [];
-    (function walk(v, k) {
-      if (typeof v === 'string') { if (/^https?:\/\//i.test(v)) found.push([k.toLowerCase(), v]); }
-      else if (Array.isArray(v)) v.forEach((x) => walk(x, k));
-      else if (v && typeof v === 'object') Object.keys(v).forEach((kk) => walk(v[kk], kk));
-    })(r, '');
-    for (const [k, u] of found) {
-      if (/avatar|profile/.test(k)) o.authorAvatar = o.authorAvatar || u;
-      else if (/thumb|cover|poster|preview/.test(k)) o.cover = o.cover || u;
-      else if (AUDIO_EXT.test(u) || /audio|music|mp3/.test(k)) o.musicUrl = o.musicUrl || u;
-      else if (IMG_EXT.test(u) || /image|photo|pic/.test(k)) o.images.push(u);
-      else if (/hd|high|1080|720|best/.test(k)) o.hdUrl = o.hdUrl || u;
-      else o.videoUrl = o.videoUrl || u;
+  // --- GET JSON: langsung -> allorigins -> corsproxy -> codetabs (timeout 7 dtk per percobaan) ---
+  // opts: { signal, timeout, validate(json) }; validate false = lanjut ke rute berikutnya.
+  async function fetchJsonWithFallback(url, opts) {
+    opts = opts || {};
+    const ms = opts.timeout || GET_TIMEOUT;
+    let lastErr = new Error('fetch-failed');
+    for (const make of PROXY_ROUTES) {
+      if (opts.signal && opts.signal.aborted) throw new Error('cancelled');
+      const ctrl = new AbortController();
+      const onExt = () => ctrl.abort();
+      if (opts.signal) opts.signal.addEventListener('abort', onExt);
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(make(url), { signal: ctrl.signal });
+        if (!res.ok) throw new Error('http-' + res.status);
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); } catch (e) { throw new Error('bad-json'); }
+        if (opts.validate && !opts.validate(json)) throw new Error('no-media');
+        return json;
+      } catch (e) { lastErr = e; }
+      finally {
+        clearTimeout(timer);
+        if (opts.signal) opts.signal.removeEventListener('abort', onExt);
+      }
     }
-    if (o.videoUrl || o.hdUrl) { o.cover = o.cover || o.images[0] || ''; o.images = []; }   // video menang atas gambar
-    if (!(o.videoUrl || o.hdUrl || o.images.length || o.musicUrl)) throw new Error('resolve-failed');
-    const str = (...keys) => { for (const k of keys) if (typeof r[k] === 'string' && r[k]) return r[k]; return ''; };
-    o.title = str('title', 'caption', 'description', 'desc', 'text');
-    o.authorName = str('author', 'username', 'nickname', 'uploader') || (r.author && (r.author.name || r.author.nickname)) || '';
+    throw lastErr;
+  }
+
+  // URL halaman platform (bukan file media) tidak dianggap media
+  const isPageUrl = (u) => !!detectPlatform(u) && !IMG_EXT.test(u) && !VIDEO_EXT.test(u) && !AUDIO_EXT.test(u);
+
+  // Cari teks (title/author) secara rekursif
+  function findText(v, re, depth) {
+    if (!v || typeof v !== 'object' || depth > 6) return '';
+    if (!Array.isArray(v)) {
+      for (const k of Object.keys(v)) {
+        if (re.test(k) && typeof v[k] === 'string' && v[k] && !/^https?:\/\//i.test(v[k])) return v[k];
+      }
+    }
+    for (const k of Object.keys(v)) { const r = findText(v[k], re, depth + 1); if (r) return r; }
+    return '';
+  }
+
+  // Parser fleksibel: telusuri JSON apa pun, kumpulkan URL, klasifikasi dari ekstensi / nama key / type induk.
+  // Mengembalikan objek info (blankInfo) atau null jika tidak ada media.
+  function extractMediaFromJson(json, platform) {
+    const o = blankInfo(platform), found = [], seen = new Set();
+    (function walk(v, key, parent, depth) {
+      if (depth > 8 || v == null) return;
+      if (typeof v === 'string') {
+        if (!/^https?:\/\//i.test(v) || seen.has(v) || SKIP_KEYS.test(key)) return;
+        seen.add(v);
+        found.push({ k: String(key).toLowerCase(), u: v, p: parent || {} });
+      } else if (Array.isArray(v)) {
+        v.forEach((x) => walk(x, key, parent, depth + 1));
+      } else if (typeof v === 'object') {
+        Object.keys(v).forEach((kk) => walk(v[kk], kk, v, depth + 1));
+      }
+    })(json, '', null, 0);
+
+    const photos = [], vids = [];
+    for (const { k, u, p } of found) {
+      if (isPageUrl(u)) continue;
+      const hint = String(p.type || p.extension || p.ext || p.mime || p.format || p.media_type || '').toLowerCase();
+      const q = (k + ' ' + String(p.quality || p.label || p.resolution || '')).toLowerCase();
+      const knownExt = VIDEO_EXT.test(u) || IMG_EXT.test(u);
+      if (/avatar|profile_pic|pfp|profile_image/.test(k)) o.authorAvatar = o.authorAvatar || u;
+      else if (/thumb|cover|poster|preview/.test(k)) o.cover = o.cover || u;
+      else if (AUDIO_EXT.test(u) || (!knownExt && /audio|music|mp3|sound/.test(k + ' ' + hint))) o.musicUrl = o.musicUrl || u;
+      else if (IMG_EXT.test(u) || (!VIDEO_EXT.test(u) && /image|photo|jpe?g|png|webp/.test(hint))) photos.push(u);
+      else if (!VIDEO_EXT.test(u) && /image|photo|pic|img/.test(k)) photos.push(u);
+      else vids.push({ u, hd: /hd|high|1080|720|best|original/.test(q) });
+    }
+
+    if (vids.length) {                                  // ada video -> kiriman video (foto = cover)
+      o.videoUrl = (vids.find((x) => !x.hd) || vids[0]).u;
+      o.hdUrl = (vids.find((x) => x.hd) || vids[0]).u;
+      o.cover = o.cover || photos[0] || '';
+    } else if (photos.length) {                         // carousel / multi-foto
+      o.images = Array.from(new Set(photos));
+      o.cover = o.cover || o.images[0];
+    }
+    if (!(o.videoUrl || o.images.length || o.musicUrl)) return null;
+
+    o.title = findText(json, /^(title|caption|description|desc|text)$/i, 0);
+    o.authorName = findText(json, /^(username|nickname|author_name|uploader|owner_username|author|owner|full_name)$/i, 0);
     return o;
   }
 
-  // TikTok/Douyin: tikwm -> Cobalt -> fallback. Lainnya: Cobalt -> fallback.
-  async function resolveMedia(url, platform, signal) {
-    let primaryErr = null;
-    const aborted = () => { if (signal && signal.aborted) throw abortErr(); };
+  async function resolveGet(base, url, platform, signal) {
+    const j = await fetchJsonWithFallback(base + encodeURIComponent(url), {
+      signal, validate: (x) => !!extractMediaFromJson(x, platform)
+    });
+    return extractMediaFromJson(j, platform);
+  }
+
+  // Ambil hasil valid pertama dari banyak promise; maksimal ms. onDone dipanggil sekali (untuk abort sisanya).
+  function firstValid(promises, ms, onDone) {
+    return new Promise((resolve, reject) => {
+      let left = promises.length, done = false;
+      const finish = (v, err) => {
+        if (done) return;
+        done = true; clearTimeout(timer); onDone();
+        err ? reject(err) : resolve(v);
+      };
+      const fail = () => finish(null, new Error('resolve-failed'));
+      const timer = setTimeout(fail, ms);
+      promises.forEach((p) => p.then(
+        (v) => { if (v) finish(v); else if (--left === 0) fail(); },
+        () => { if (--left === 0) fail(); }
+      ));
+    });
+  }
+
+  // Semua kandidat jalan paralel, total maksimal RESOLVE_MAX ms
+  function resolveFallback(url, platform) {
+    const ctrl = new AbortController();
+    const bases = (platform === 'instagram' ? IG_APIS : []).concat(ALL_APIS);
+    const jobs = bases.map((b) => resolveGet(b, url, platform, ctrl.signal));
+    jobs.push(resolveCobalt(url, platform));            // POST; kadang lolos CORS, tidak merugikan
+    return firstValid(jobs, RESOLVE_MAX, () => ctrl.abort());
+  }
+
+  // TikTok/Douyin: tikwm dulu. Semua platform: fallback paralel.
+  async function resolveMedia(url, platform) {
     if (platform === 'tiktok' || platform === 'douyin') {
-      try { return await resolveTikwm(url, platform, signal); } catch (e) { aborted(); primaryErr = e; }
+      try { return await resolveTikwm(url, platform); } catch (e) { /* lanjut fallback */ }
     }
-    try { return await resolveCobalt(url, platform, signal); } catch (e) { aborted(); /* lanjut ke fallback */ }
-    try { return await resolveNexo(url, platform, signal); } catch (e) { aborted(); /* semua gagal */ }
-    throw primaryErr || new Error('resolve-failed');
+    try { return await resolveFallback(url, platform); } catch (e) { /* semua gagal */ }
+    throw new Error('resolve-failed');
   }
 
   async function fetchVideo() {
@@ -532,24 +590,20 @@
 
     result.classList.add('hidden');
     setLoading(true);
-    const gctrl = new AbortController();
-    let globalTimedOut = false;
-    const gtimer = setTimeout(() => { globalTimedOut = true; gctrl.abort(); }, GLOBAL_TIMEOUT);
     try {
-      data = await resolveMedia(f.url, f.platform, gctrl.signal);
+      data = await resolveMedia(f.url, f.platform);
       render(data);
       toast('Ditemukan di ' + platformName(f.platform) + '!');
     } catch (e) {
-      let msg = 'Gagal mengambil video. Coba lagi beberapa saat.';
-      if (globalTimedOut || e.name === 'AbortError' || e.message === 'timeout') msg = 'Permintaan terlalu lama. Coba lagi.';
+      let msg = 'Gagal memproses tautan. Pastikan postingan publik dan akun tidak dikunci/privat, atau coba lagi nanti.';
+      if (e.name === 'AbortError') msg = 'Permintaan terlalu lama. Periksa koneksi lalu coba lagi.';
       else if (e.message === 'api') msg = 'Video tidak ditemukan. Pastikan tautan benar dan videonya publik.';
       else if (e.message === 'limit') msg = 'Server sedang sibuk. Tunggu beberapa detik lalu coba lagi.';
-      else if (e.message === 'resolve-failed') msg = 'Semua server gagal memproses tautan ini. Pastikan postingan publik, lalu coba lagi nanti.';
+      else if (e.message === 'resolve-failed') msg = 'Gagal memproses tautan. Pastikan postingan publik dan akun tidak dikunci/privat, atau coba lagi nanti.';
       else if (/^http-429/.test(e.message)) msg = 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.';
       else if (e instanceof TypeError) msg = 'Tidak bisa terhubung ke server. Periksa koneksi internet Anda.';
       toast(msg, 'error');
     } finally {
-      clearTimeout(gtimer);
       setLoading(false);
     }
   }
@@ -602,8 +656,7 @@
   // atau dengan penanda: 'https://proxy-saya.dev/get/{url}'. Kosong = tidak dipakai.
   const CUSTOM_PROXY = '';
   const DIRECT_TIMEOUT = 12000;   // URL langsung: batas menunggu respons server
-  const STALL_TIMEOUT = 20000;    // tidak ada data masuk selama 20 dtk -> abort (timer di-reset tiap chunk)
-  const MAX_TOTAL_TIMEOUT = 600000; // batas mutlak 10 menit per percobaan
+  const TOTAL_TIMEOUT = 40000;    // batas total per percobaan (respons + seluruh isi file)
 
   // Codetabs paling akhir karena ada batas ukuran file.
   const PROXIES = [
@@ -615,9 +668,9 @@
   // Urutan: [proxy kustom] -> URL langsung -> corsproxy.io -> allorigins -> codetabs
   function buildServers(url) {
     const list = [], cp = String(CUSTOM_PROXY || '').trim();
-    if (cp) list.push({ url: cp.indexOf('{url}') > -1 ? cp.replace('{url}', encodeURIComponent(url)) : cp + encodeURIComponent(url), headMs: STALL_TIMEOUT });
+    if (cp) list.push({ url: cp.indexOf('{url}') > -1 ? cp.replace('{url}', encodeURIComponent(url)) : cp + encodeURIComponent(url), headMs: TOTAL_TIMEOUT });
     list.push({ url, headMs: DIRECT_TIMEOUT });
-    PROXIES.forEach((make) => list.push({ url: make(url), headMs: STALL_TIMEOUT }));
+    PROXIES.forEach((make) => list.push({ url: make(url), headMs: TOTAL_TIMEOUT }));
     return list;
   }
 
@@ -638,22 +691,20 @@
   }
 
   // Satu percobaan unduh. ctx: { signal, onHeaders(total), onBytes(got) }
-  // Timer stall (20 dtk tanpa data) di-reset tiap chunk; batas mutlak 10 menit.
-  // Semua timer baru dibersihkan di finally, setelah seluruh isi file selesai dibaca.
+  // Timer total 60 dtk baru dibersihkan di finally, setelah seluruh isi file selesai dibaca.
   async function fetchOnce(target, mime, ctx, headMs) {
     const ctrl = new AbortController();
-    let why = '', stallTimer = null;
+    let why = '', headTimer = null;
     const onExt = () => { why = 'cancel'; ctrl.abort(); };
     if (ctx.signal) {
       if (ctx.signal.aborted) throw new Error('cancelled');
       ctx.signal.addEventListener('abort', onExt);
     }
-    const armStall = (ms) => { clearTimeout(stallTimer); stallTimer = setTimeout(() => { why = 'timeout'; ctrl.abort(); }, ms); };
-    const maxTimer = setTimeout(() => { why = 'timeout'; ctrl.abort(); }, MAX_TOTAL_TIMEOUT);
-    armStall(headMs);                                                 // menunggu respons server
+    const totalTimer = setTimeout(() => { why = 'timeout'; ctrl.abort(); }, TOTAL_TIMEOUT);
+    if (headMs < TOTAL_TIMEOUT) headTimer = setTimeout(() => { why = 'timeout'; ctrl.abort(); }, headMs);
     try {
       const res = await fetch(target, { signal: ctrl.signal });
-      armStall(STALL_TIMEOUT);                                        // header diterima, sekarang tunggu data
+      if (headTimer) { clearTimeout(headTimer); headTimer = null; }   // header sudah diterima
       if (!res.ok) throw new Error('http-' + res.status);
       const ct = (res.headers.get('content-type') || '').toLowerCase();
       if (/text\/html|application\/json/.test(ct)) throw new Error('bad-content');   // halaman error dari proxy
@@ -667,7 +718,6 @@
           const { done, value } = await reader.read();
           if (done) break;
           chunks.push(value); got += value.length;
-          armStall(STALL_TIMEOUT);                                    // ada data masuk -> reset timer stall
           if (ctx.onBytes) ctx.onBytes(got);
         }
         blob = new Blob(chunks, { type });
@@ -683,8 +733,8 @@
       if (why === 'timeout') throw new Error('timeout');
       throw e;
     } finally {
-      clearTimeout(maxTimer);
-      clearTimeout(stallTimer);
+      clearTimeout(totalTimer);
+      if (headTimer) clearTimeout(headTimer);
       if (ctx.signal) ctx.signal.removeEventListener('abort', onExt);
     }
   }
@@ -827,12 +877,8 @@
 
   // Tanpa tanda air: videoUrl -> hdUrl. HD: hdUrl -> videoUrl. Gagal total tidak membuka tab/web lain.
   $('dl-sd').addEventListener('click', (e) => data && downloadFile(e.currentTarget, data.videoUrl || data.hdUrl, 'ikii05_' + fileId() + '.mp4', 'video/mp4', 'Tanpa tanda air', FAIL_VIDEO));
-  $('dl-hd').addEventListener('click', (e) => {
-    if (!data || job) return;
-    if (!data.hdUrl && data.videoUrl) toast('Video ini tidak punya versi HD terpisah, mengunduh kualitas terbaik yang tersedia.', 'info');
-    downloadFile(e.currentTarget, data.hdUrl || data.videoUrl,
-      'ikii05_' + fileId() + (data.hdUrl ? '_HD' : '') + '.mp4', 'video/mp4', 'HD', FAIL_VIDEO);
-  });
+  $('dl-hd').addEventListener('click', (e) => data && downloadFile(e.currentTarget, data.hdUrl || data.videoUrl,
+    'ikii05_' + fileId() + (data.hdUrl ? '_HD' : '') + '.mp4', 'video/mp4', 'HD', FAIL_VIDEO));
   $('dl-mp3').addEventListener('click', (e) => data && downloadFile(e.currentTarget, data.musicUrl, 'ikii05_' + fileId() + '.mp3', 'audio/mpeg', 'MP3', FAIL_OTHER));
   $('dl-photos').addEventListener('click', (e) => downloadPhotos(e.currentTarget));
 
@@ -924,8 +970,8 @@
     const act = a.dataset.menu;
     if (act === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
     else if (act === 'contact') openModal('Hubungi ikii05_',
-      '<p>Hubungi lewat Telegram:</p><p class="select-all text-base font-semibold text-emerald-300">@ikii05_</p>' +
-      '<button type="button" data-copy="@ikii05_" class="btn w-full rounded-xl bg-white/10 py-3 text-sm font-semibold hover:bg-white/20">Salin username</button>');
+      '<p>Hubungi lewat Telegram:</p><p class="select-all text-base font-semibold text-emerald-300">@ikinosmoking05</p>' +
+      '<button type="button" data-copy="@ikinosmoking05" class="btn w-full rounded-xl bg-white/10 py-3 text-sm font-semibold hover:bg-white/20">Salin username</button>');
     else if (act === 'about') openModal('Ketentuan Penggunaan',
       '<p>Gunakan layanan ini hanya untuk video milik sendiri atau yang Anda punya izin untuk menyimpannya.</p>' +
       '<p>Video tetap menjadi hak cipta pembuat aslinya. Dilarang mengunggah ulang karya orang lain tanpa izin.</p>' +
